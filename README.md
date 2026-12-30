@@ -34,3 +34,11 @@ python App.py
 ![Closing Price](Figure_1.png)
 ![Volume](Figure_2.png)
 ![Top 10](Figure_3.png)
+
+## Dashboards
+
+![Dashboard 1](s1.png)
+![Dashboard 2](s2.png)
+![Dashboard 3](s3.png)
+![Dashboard 4](s4.png)
+![Dashboard 5](s5.png)
