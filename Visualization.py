@@ -2,7 +2,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv(r"C:\Users\ADMIN\Desktop\Stock market prediction project\data\cleaned_stock_market_dataset.csv")
+df = pd.read_csv("cleaned_stock_market_dataset.csv")
 
 df["date"] = pd.to_datetime(df["date"], errors="coerce")
 
@@ -21,6 +21,7 @@ plt.ylabel("Closing Price")
 plt.xticks(rotation=45)
 plt.grid()
 plt.tight_layout()
+plt.savefig("closing_price.png")
 plt.show()
 
 plt.figure(figsize=(12, 5))
@@ -32,6 +33,7 @@ plt.ylabel("Trading Volume")
 plt.xticks(rotation=45)
 plt.grid()
 plt.tight_layout()
+plt.savefig("volume.png")
 plt.show()
 
 stock_average = df.groupby("symbol")["close"].mean().sort_values(ascending=False).head(10)
@@ -44,6 +46,7 @@ plt.xlabel("Stock Name")
 plt.ylabel("Average Closing Price")
 plt.xticks(rotation=45)
 plt.tight_layout()
+plt.savefig("top_10_stocks.png")
 plt.show()
 
 print("Data Visualization Completed Successfully!")
