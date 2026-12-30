@@ -29,3 +29,8 @@ Evaluation results are saved in `model_evaluation_results.csv` and predictions i
 ## How to Run
 pip install pandas numpy scikit-learn matplotlib
 python App.py
+## Graphs
+
+![Closing Price](Figure_1.png)
+![Volume](Figure_2.png)
+![Top 10](Figure_3.png)
