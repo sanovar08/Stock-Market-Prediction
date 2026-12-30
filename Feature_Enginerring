@@ -1,0 +1,43 @@
+
+import pandas as pd
+
+df = pd.read_csv(r"C:\Users\ADMIN\Desktop\Stock market prediction project\data\cleaned_stock_market_dataset.csv")
+
+print("Dataset Loaded Successfully!")
+
+df["date"] = pd.to_datetime(df["date"], errors="coerce")
+
+df = df.sort_values(["symbol", "date"])
+
+df["Year"] = df["date"].dt.year
+df["Month"] = df["date"].dt.month
+df["Day"] = df["date"].dt.day
+df["DayOfWeek"] = df["date"].dt.dayofweek
+
+df["Price_Range"] = df["high"] - df["low"]
+
+df["Open_Close_Diff"] = df["close"] - df["open"]
+
+df["Daily_Return"] = df.groupby("symbol")["close"].pct_change() * 100
+
+df["MA_5"] = df.groupby("symbol")["close"].transform(lambda x: x.rolling(5).mean())
+
+df["MA_10"] = df.groupby("symbol")["close"].transform(lambda x: x.rolling(10).mean())
+
+df["Previous_Close"] = df.groupby("symbol")["close"].shift(1)
+
+df["Next_Close"] = df.groupby("symbol")["close"].shift(-1)
+
+df = df.dropna()
+
+df.to_csv(r"C:\Users\ADMIN\Desktop\Stock market prediction project\data\feature_engineered_stock_dataset.csv", index=False)
+
+print("Feature Engineering Completed Successfully!")
+
+print("New Columns:")
+print(df.columns.tolist())
+
+print("Dataset Shape:")
+print(df.shape)
+
+print(df.head())
